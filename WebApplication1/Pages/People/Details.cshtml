@@ -1,0 +1,473 @@
+﻿@page "{id:int?}"
+@model WebApplication1.Pages.People.DetailsModel
+
+@{
+    ViewData["Title"] = Model.IsListView ? "People" : "Person Details";
+}
+
+<style>
+    .details-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .page-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+    .content-card {
+        background: white;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 2.5rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.1);
+            border-color: #667eea;
+        }
+
+    .stat-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: #667eea;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #374151;
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 1.5rem;
+    }
+
+        .modern-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+            .modern-table thead th {
+                padding: 1rem;
+                font-weight: 600;
+                text-align: left;
+                border: none;
+                font-size: 0.875rem;
+            }
+
+                .modern-table thead th:first-child {
+                    border-radius: 8px 0 0 0;
+                }
+
+                .modern-table thead th:last-child {
+                    border-radius: 0 8px 0 0;
+                }
+
+        .modern-table tbody tr {
+            background: white;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+            .modern-table tbody tr:hover {
+                background: #f9fafb;
+                transform: scale(1.01);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            .modern-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+        .modern-table tbody td {
+            padding: 1rem;
+            color: #374151;
+        }
+
+    .btn-details {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        margin-right: 0.5rem;
+    }
+
+        .btn-details:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+        }
+
+    .btn-edit-table {
+        background: white;
+        border: 2px solid #e5e7eb;
+        color: #6b7280;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-edit-table:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+            color: #374151;
+        }
+
+    .details-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid #e5e7eb;
+    }
+
+        .details-table tr {
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+            .details-table tr:last-child {
+                border-bottom: none;
+            }
+
+        .details-table th {
+            background: #f9fafb;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-align: left;
+            width: 200px;
+            font-size: 0.875rem;
+        }
+
+        .details-table td {
+            padding: 1rem 1.5rem;
+            color: #374151;
+            font-size: 1rem;
+        }
+
+    .detail-icon {
+        margin-right: 0.5rem;
+        color: #667eea;
+    }
+
+    .actions {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px solid #f3f4f6;
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-back {
+        background: white;
+        border: 2px solid #e5e7eb;
+        color: #6b7280;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-back:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+            color: #374151;
+        }
+
+    .btn-edit-action {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-edit-action:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: #9ca3af;
+            margin-bottom: 1.5rem;
+        }
+
+    .btn-primary-custom {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 0.625rem 1.5rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-primary-custom:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+        }
+
+    .email-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .email-badge i {
+            color: #667eea;
+        }
+
+</style>
+
+<div class="details-container">
+    <div class="page-header">
+        <h1>
+            @if (Model.IsListView)
+            {
+                <span>👥 All People</span>
+            }
+            else
+            {
+                <span>👤 @Model.Person.FirstName @Model.Person.LastName</span>
+            }
+        </h1>
+        <p>@(Model.IsListView ? "Overview of all people in the system" : "Detailed view and statistics")</p>
+    </div>
+
+    <div class="content-card">
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value">@Model.TotalPeople</div>
+                <div class="stat-label">Total People</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📧</div>
+                <div class="stat-value">@Model.WithEmailCount</div>
+                <div class="stat-label">Have Email</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✨</div>
+                <div class="stat-value">@(Model.SupportsCreatedAt? Model.AddedToday.ToString() : "—")</div>
+                <div class="stat-label">Added Today</div>
+            </div>
+        </div>
+
+        @if (Model.IsListView)
+        {
+            @if (Model.People == null || !Model.People.Any())
+            {
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <h3>No People Found</h3>
+                    <p>There are no people in the system yet.</p>
+                    <a class="btn-primary-custom" href="/People/Create">
+                        <i class="bi bi-plus-circle"></i> Create First Person
+                    </a>
+                </div>
+            }
+            else
+            {
+                <table class="modern-table" aria-label="People list">
+                    <thead>
+                        <tr>
+                            <th><i class="bi bi-person"></i> First Name</th>
+                            <th><i class="bi bi-person-badge"></i> Last Name</th>
+                            <th><i class="bi bi-envelope"></i> Email</th>
+                            @if (Model.SupportsCreatedAt)
+                            {
+                                <th><i class="bi bi-calendar-plus"></i> Created</th>
+                            }
+                            <th style="text-align: center;"><i class="bi bi-gear"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model.People)
+                        {
+                            <tr>
+                                <td>@p.FirstName</td>
+                                <td>@p.LastName</td>
+                                <td>
+                                    @if (string.IsNullOrWhiteSpace(p.Email))
+                                    {
+                                        <span style="color: #9ca3af;">—</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="email-badge">
+                                            <i class="bi bi-envelope-fill"></i>
+                                            @p.Email
+                                        </span>
+                                    }
+                                </td>
+                                @if (Model.SupportsCreatedAt)
+                                {
+                                    <td>
+                                        @if (p.GetType().GetProperty("CreatedAt")?.GetValue(p) is DateTime dt)
+                                        {
+                                            <span>@dt.ToString("MMM dd, yyyy")</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color: #9ca3af;">—</span>
+                                        }
+                                    </td>
+                                }
+                                <td style="text-align: center;">
+                                    <a class="btn-details" href="@Url.Page("./Details", new { id = p.Id })">
+                                        <i class="bi bi-eye"></i> Details
+                                    </a>
+                                    <a class="btn-edit-table" href="@Url.Page("./Edit", new { id = p.Id })">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        }
+        else
+        {
+            <table class="details-table">
+                <tr>
+                    <th><i class="bi bi-person detail-icon"></i>First Name</th>
+                    <td>@Model.Person.FirstName</td>
+                </tr>
+                <tr>
+                    <th><i class="bi bi-person-badge detail-icon"></i>Last Name</th>
+                    <td>@Model.Person.LastName</td>
+                </tr>
+                <tr>
+                    <th><i class="bi bi-envelope detail-icon"></i>Email</th>
+                    <td>
+                        @if (string.IsNullOrWhiteSpace(Model.Person.Email))
+                        {
+                            <span style="color: #9ca3af;">No email provided</span>
+                        }
+                        else
+                        {
+                            <span class="email-badge">
+                                <i class="bi bi-envelope-fill"></i>
+                                @Model.Person.Email
+                            </span>
+                        }
+                    </td>
+                </tr>
+                @if (Model.SupportsCreatedAt)
+                {
+                    <tr>
+                        <th><i class="bi bi-calendar-plus detail-icon"></i>Created At</th>
+                        <td>
+                            @if (Model.Person.GetType().GetProperty("CreatedAt")?.GetValue(Model.Person) is DateTime dt)
+                            {
+                                <span>@dt.ToString("MMMM dd, yyyy 'at' h:mm tt")</span>
+                            }
+                            else
+                            {
+                                <span style="color: #9ca3af;">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+
+        
+            <div class="actions">
+                <a href="@Url.Page("/People/Details")" class="btn-back">
+                    <i class="bi bi-arrow-left"></i>&nbsp; Back to List
+                </a>
+                <a href="@Url.Page("./Edit", new { id = Model.Person.Id })" class="btn-edit-action">
+                    <i class="bi bi-pencil"></i>&nbsp; Edit Person
+                </a>
+            </div>
+        }
+    </div>
+</div>

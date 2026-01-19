@@ -1,0 +1,51 @@
+﻿@page
+@model WebApplication1.Pages.People.IndexModel
+
+<h1>People</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create">Create New</a>
+</p>
+
+<!-- Inline guidance for this page -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-1">What is this?</h5>
+        <p class="card-text text-muted mb-0">This page lists people in this sample CRUD app. Use Create to add entries, then Edit / Details / Delete to practice CRUD operations.</p>
+    </div>
+</div>
+
+@if (Model.People == null || !Model.People.Any())
+{
+    <div class="alert alert-info">
+        <strong>No data yet.</strong> There are no people in the database. Click <a asp-page="Create">Create New</a> to add your first record, or use the navigation at the top to explore.
+    </div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>First</th>
+                <th>Last</th>
+                <th>Email</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.People)
+            {
+                <tr>
+                    <td>@p.FirstName</td>
+                    <td>@p.LastName</td>
+                    <td>@p.Email</td>
+                    <td>
+                        <a asp-page="Details" asp-route-id="@p.Id">Details</a> |
+                        <a asp-page="Edit" asp-route-id="@p.Id">Edit</a> |
+                        <a asp-page="Delete" asp-route-id="@p.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

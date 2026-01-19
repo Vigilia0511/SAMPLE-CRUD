@@ -1,0 +1,418 @@
+﻿@page "{id?}"
+@model WebApplication1.Pages.People.EditModel
+@{
+    ViewData["Title"] = Model.IsListView ? "Edit People" : "Edit Person";
+}
+
+<style>
+    .edit-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .page-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+
+    .content-card {
+        background: white;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 2.5rem;
+    }
+
+    .btn-create-new {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 1rem;
+    }
+
+        .btn-create-new:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .alert-custom {
+        border-radius: 10px;
+        border: none;
+        padding: 1.25rem;
+        display: flex;
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .alert-info-custom {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .alert-warning-custom {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .alert-custom i {
+        font-size: 1.5rem;
+        margin-top: 0.125rem;
+    }
+
+    .alert-actions {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 1.5rem;
+    }
+
+        .modern-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+            .modern-table thead th {
+                padding: 1rem;
+                font-weight: 600;
+                text-align: left;
+                border: none;
+            }
+
+                .modern-table thead th:first-child {
+                    border-radius: 8px 0 0 0;
+                }
+
+                .modern-table thead th:last-child {
+                    border-radius: 0 8px 0 0;
+                }
+
+        .modern-table tbody tr {
+            background: white;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+            .modern-table tbody tr:hover {
+                background: #f9fafb;
+                transform: scale(1.01);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            .modern-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+        .modern-table tbody td {
+            padding: 1rem;
+            color: #374151;
+        }
+
+    .btn-edit-small {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 0.5rem 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-edit-small:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .form-control.input-validation-error {
+            border-color: #ef4444;
+        }
+
+    .text-danger {
+        color: #ef4444;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px solid #f3f4f6;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        flex: 1;
+        max-width: 200px;
+    }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+        }
+
+    .btn-cancel {
+        background: white;
+        border: 2px solid #e5e7eb;
+        color: #6b7280;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-cancel:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+            color: #374151;
+        }
+
+    .btn-secondary-custom {
+        background: #6b7280;
+        border: none;
+        color: white;
+        padding: 0.625rem 1.5rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-secondary-custom:hover {
+            background: #4b5563;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-primary-custom {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 0.625rem 1.5rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-primary-custom:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: #9ca3af;
+            margin-bottom: 1.5rem;
+        }
+
+
+</style>
+
+<div class="edit-container">
+    @if (Model.IsListView)
+    {
+        <div class="page-header">
+            <h1>✏️ Edit People</h1>
+            <p>Select a person from the list below to edit their information</p>
+            <a class="btn-create-new" href="/People/Create">
+                <i class="bi bi-plus-circle"></i> Create New Person
+            </a>
+        </div>
+
+        <div class="content-card">
+            @if (Model.People == null || !Model.People.Any())
+            {
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <h3>No People Found</h3>
+                    <p>There are no people to edit. Start by creating your first entry.</p>
+                    <a class="btn-primary-custom" href="/People/Create">
+                        <i class="bi bi-plus-circle"></i> Create Person
+                    </a>
+                </div>
+            }
+            else
+            {
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th><i class="bi bi-person"></i> First Name</th>
+                            <th><i class="bi bi-person-badge"></i> Last Name</th>
+                            <th><i class="bi bi-envelope"></i> Email</th>
+                            <th style="text-align: center;"><i class="bi bi-gear"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model.People)
+                        {
+                            <tr>
+                                <td>@p.FirstName</td>
+                                <td>@p.LastName</td>
+                                <td>@p.Email</td>
+                                <td style="text-align: center;">
+                                    <a class="btn-edit-small" href="/People/Edit/@p.Id">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="page-header">
+            <h1>✏️ Edit Person</h1>
+            <p>Update the information below</p>
+        </div>
+
+        <div class="content-card">
+            @if (Model.NotFoundOrEmpty)
+            {
+                <div class="alert-custom alert-warning-custom">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <div style="flex: 1;">
+                        <strong>Person Not Found</strong>
+                        <p style="margin: 0.5rem 0 0 0;">The requested person was not found. The database may be empty or the record was deleted.</p>
+                        <div class="alert-actions">
+                            <a class="btn-secondary-custom" href="/People/Index">
+                                <i class="bi bi-arrow-left"></i> Back to List
+                            </a>
+                            <a class="btn-primary-custom" href="/People/Create">
+                                <i class="bi bi-plus-circle"></i> Create New Person
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <form method="post">
+                    <input type="hidden" asp-for="Person.Id" />
+
+                    <div class="mb-4">
+                        <label asp-for="Person.FirstName" class="form-label">
+                            <i class="bi bi-person"></i> First Name
+                        </label>
+                        <input asp-for="Person.FirstName" class="form-control" placeholder="Enter first name" />
+                        <span asp-validation-for="Person.FirstName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Person.LastName" class="form-label">
+                            <i class="bi bi-person-badge"></i> Last Name
+                        </label>
+                        <input asp-for="Person.LastName" class="form-control" placeholder="Enter last name" />
+                        <span asp-validation-for="Person.LastName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Person.Email" class="form-label">
+                            <i class="bi bi-envelope"></i> Email Address
+                        </label>
+                        <input asp-for="Person.Email" class="form-control" placeholder="example@email.com" type="email" />
+                        <span asp-validation-for="Person.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">
+                            <i class="bi bi-check-circle"></i> Save Changes
+                        </button>
+                        <a href="/People/Index" class="btn-cancel">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
