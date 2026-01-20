@@ -5,55 +5,94 @@
 }
 
 <style>
+    :root {
+        --bg-black: #0a0a0a;
+        --panel-white: #ffffff;
+        --accent-pink: #ff3d81;
+        --accent-pink-2: #ff6aa6;
+        --danger-red: #dc2626;
+        --danger-red-2: #991b1b;
+        --muted: #9ca3af;
+        --text-dark: #0b1220;
+    }
+
     .delete-container {
-        max-width: 1000px;
+        max-width: 1200px;
         margin: 2rem auto;
     }
 
     .page-header {
-        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        background: linear-gradient(180deg, rgba(10,10,10,0.95), rgba(15,15,15,0.98));
         color: white;
         padding: 2rem;
-        border-radius: 12px 12px 0 0;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 14px 14px 0 0;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(220, 38, 38, 0.15);
+        position: relative;
+        overflow: hidden;
     }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(220, 38, 38, 0.08), transparent 60%);
+            pointer-events: none;
+        }
 
         .page-header h1 {
             margin: 0;
-            font-size: 1.75rem;
-            font-weight: 600;
+            font-size: 1.85rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
         }
 
         .page-header p {
             margin: 0.5rem 0 0 0;
-            opacity: 0.9;
+            opacity: 0.85;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
         }
 
     .content-card {
-        background: white;
-        border-radius: 0 0 12px 12px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        background: var(--panel-white);
+        border-radius: 0 0 14px 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
         padding: 2.5rem;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-top: none;
     }
 
     .btn-create-new {
-        background: rgba(255, 255, 255, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        color: white;
+        background: rgba(255, 61, 129, 0.12);
+        border: 1.5px solid rgba(255, 61, 129, 0.25);
+        color: rgba(255, 255, 255, 0.95);
         padding: 0.75rem 1.5rem;
         font-weight: 600;
-        border-radius: 8px;
+        border-radius: 10px;
         transition: all 0.3s ease;
         backdrop-filter: blur(10px);
         text-decoration: none;
         display: inline-block;
         margin-top: 1rem;
+        position: relative;
+        z-index: 1;
     }
 
         .btn-create-new:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 61, 129, 0.2);
+            border-color: var(--accent-pink);
             color: white;
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 61, 129, 0.3);
         }
 
     .alert-custom {
@@ -66,8 +105,9 @@
     }
 
     .alert-info-custom {
-        background: #dbeafe;
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
         color: #1e40af;
+        border-left: 4px solid #3b82f6;
     }
 
     .alert-custom i {
@@ -80,10 +120,13 @@
         border-collapse: separate;
         border-spacing: 0;
         margin-top: 1.5rem;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
         .modern-table thead {
-            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            background: linear-gradient(180deg, rgba(10,10,10,0.95), rgba(15,15,15,0.98));
             color: white;
         }
 
@@ -95,11 +138,11 @@
             }
 
                 .modern-table thead th:first-child {
-                    border-radius: 8px 0 0 0;
+                    border-radius: 12px 0 0 0;
                 }
 
                 .modern-table thead th:last-child {
-                    border-radius: 0 8px 0 0;
+                    border-radius: 0 12px 0 0;
                 }
 
         .modern-table tbody tr {
@@ -109,9 +152,9 @@
         }
 
             .modern-table tbody tr:hover {
-                background: #fef2f2;
-                transform: scale(1.01);
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                background: rgba(220, 38, 38, 0.02);
+                transform: scale(1.005);
+                box-shadow: 0 2px 8px rgba(220, 38, 38, 0.08);
             }
 
             .modern-table tbody tr:last-child {
@@ -124,30 +167,30 @@
         }
 
     .btn-delete-small {
-        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        background: linear-gradient(135deg, var(--danger-red), var(--danger-red-2));
         border: none;
         color: white;
         padding: 0.5rem 1.25rem;
         font-size: 0.875rem;
         font-weight: 600;
-        border-radius: 6px;
+        border-radius: 8px;
         transition: all 0.3s ease;
         cursor: pointer;
     }
 
         .btn-delete-small:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(220, 38, 38, 0.4);
+            box-shadow: 0 6px 12px rgba(220, 38, 38, 0.4);
         }
 
     .btn-edit-small {
-        background: white;
-        border: 2px solid #e5e7eb;
-        color: #6b7280;
+        background: rgba(10, 10, 10, 0.04);
+        border: 2px solid rgba(10, 10, 10, 0.1);
+        color: var(--text-dark);
         padding: 0.5rem 1.25rem;
         font-size: 0.875rem;
         font-weight: 600;
-        border-radius: 6px;
+        border-radius: 8px;
         transition: all 0.3s ease;
         text-decoration: none;
         display: inline-block;
@@ -155,9 +198,10 @@
     }
 
         .btn-edit-small:hover {
-            background: #f9fafb;
-            border-color: #d1d5db;
-            color: #374151;
+            background: var(--bg-black);
+            border-color: var(--bg-black);
+            color: white;
+            transform: translateY(-2px);
         }
 
     .empty-state {
@@ -182,11 +226,12 @@
         }
 
     .confirmation-card {
-        background: #fef2f2;
-        border: 2px solid #fecaca;
-        border-radius: 12px;
+        background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        border: 2px solid rgba(220, 38, 38, 0.2);
+        border-radius: 14px;
         padding: 2rem;
         margin-bottom: 2rem;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.1);
     }
 
     .confirmation-header {
@@ -198,32 +243,40 @@
 
         .confirmation-header i {
             font-size: 3rem;
-            color: #dc2626;
+            color: var(--danger-red);
         }
 
         .confirmation-header div h3 {
             margin: 0;
-            color: #991b1b;
+            color: var(--danger-red-2);
             font-size: 1.5rem;
+            font-weight: 700;
         }
 
         .confirmation-header div p {
             margin: 0.25rem 0 0 0;
-            color: #dc2626;
+            color: var(--danger-red);
+            font-weight: 500;
         }
 
     .person-details {
         background: white;
-        border-radius: 8px;
+        border-radius: 12px;
         padding: 1.5rem;
         margin-top: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
     .detail-row {
         display: flex;
         padding: 1rem 0;
         border-bottom: 1px solid #f3f4f6;
+        transition: all 0.2s ease;
     }
+
+        .detail-row:hover {
+            background: rgba(220, 38, 38, 0.02);
+        }
 
         .detail-row:last-child {
             border-bottom: none;
@@ -237,6 +290,10 @@
         align-items: center;
         gap: 0.5rem;
     }
+
+        .detail-label i {
+            color: var(--danger-red);
+        }
 
     .detail-value {
         color: #374151;
@@ -252,28 +309,29 @@
     }
 
     .btn-delete-confirm {
-        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        background: linear-gradient(135deg, var(--danger-red), var(--danger-red-2));
         border: none;
         color: white;
-        padding: 0.75rem 2rem;
-        font-weight: 600;
-        border-radius: 8px;
+        padding: 0.85rem 2.5rem;
+        font-weight: 700;
+        border-radius: 10px;
         transition: all 0.3s ease;
         cursor: pointer;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
     }
 
         .btn-delete-confirm:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(220, 38, 38, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
         }
 
     .btn-cancel {
-        background: white;
-        border: 2px solid #e5e7eb;
-        color: #6b7280;
-        padding: 0.75rem 2rem;
+        background: rgba(10, 10, 10, 0.04);
+        border: 2px solid rgba(10, 10, 10, 0.1);
+        color: var(--text-dark);
+        padding: 0.85rem 2.5rem;
         font-weight: 600;
-        border-radius: 8px;
+        border-radius: 10px;
         transition: all 0.3s ease;
         text-decoration: none;
         display: inline-flex;
@@ -282,27 +340,30 @@
     }
 
         .btn-cancel:hover {
-            background: #f9fafb;
-            border-color: #d1d5db;
-            color: #374151;
+            background: var(--bg-black);
+            border-color: var(--bg-black);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
     .btn-primary-custom {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, var(--accent-pink), var(--accent-pink-2));
         border: none;
         color: white;
-        padding: 0.625rem 1.5rem;
+        padding: 0.75rem 2rem;
         font-weight: 600;
-        border-radius: 8px;
+        border-radius: 10px;
         transition: all 0.3s ease;
         text-decoration: none;
         display: inline-block;
+        box-shadow: 0 4px 12px rgba(255, 61, 129, 0.25);
     }
 
         .btn-primary-custom:hover {
             color: white;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 20px rgba(255, 61, 129, 0.4);
         }
 
     .action-buttons {
@@ -310,6 +371,67 @@
         gap: 0.5rem;
     }
 
+    @@media (max-width: 768px) {
+        .delete-container {
+            margin: 1rem;
+        }
+
+        .page-header {
+            padding: 1.5rem;
+        }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+        .content-card {
+            padding: 1.5rem;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn-delete-confirm,
+        .btn-cancel {
+            width: 100%;
+        }
+
+        .modern-table {
+            font-size: 0.875rem;
+        }
+
+            .modern-table thead th,
+            .modern-table tbody td {
+                padding: 0.75rem 0.5rem;
+            }
+
+        .action-buttons {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .btn-delete-small,
+        .btn-edit-small {
+            width: 100%;
+            margin-left: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .confirmation-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .detail-row {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .detail-label {
+            min-width: auto;
+        }
+    }
 </style>
 
 <div class="delete-container">

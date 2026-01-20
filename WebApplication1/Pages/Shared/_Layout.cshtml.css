@@ -39,9 +39,11 @@ button.accept-policy {
   line-height: inherit;
 }
 
+/* Removed absolute positioning so footer stays in normal document flow.
+   The layout's flex rules in _Layout.cshtml now push footer to the bottom
+   for short pages and allow it to move beneath content for long/zoomed pages. */
 .footer {
-  position: absolute;
-  bottom: 0;
+  position: static;
   width: 100%;
   white-space: nowrap;
   line-height: 60px;

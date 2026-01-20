@@ -17,6 +17,8 @@ html {
   min-height: 100%;
 }
 
+/* Remove reserved bottom margin that was used when footer was fixed/absolute.
+   With footer in normal flow the margin is not needed and caused layout shifts. */
 body {
-  margin-bottom: 60px;
+  margin-bottom: 0;
 }

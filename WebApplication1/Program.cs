@@ -5,11 +5,26 @@ using Microsoft.Extensions.Logging;
 using WebApplication1.Data;
 using WebApplication1.Models;
 using WebApplication1.Helpers;
+using Microsoft.AspNetCore.Authentication.Cookies; // added
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(options =>
+{
+    // Require authentication for all pages under /People
+    options.Conventions.AuthorizeFolder("/People");
+});
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Index"; // redirect to index/login when not authenticated
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.SlidingExpiration = true;
+    });
+
+builder.Services.AddAuthorization();
 
 // Register EF Core DbContext using connection string from appsettings.json
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -96,7 +111,6 @@ if (app.Environment.IsDevelopment())
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -105,7 +119,21 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// Authentication & Authorization middleware
+app.UseAuthentication();
 app.UseAuthorization();
+
+// Prevent caching of authenticated / protected pages to avoid browser back-button showing sensitive pages after logout.
+// This middleware sets no-store headers for responses to requests under /People or when user is authenticated.
+app.Use(async (context, next) =>
+{
+    // Ensure we set headers before the response body is sent where possible
+    context.Response.Headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0";
+    context.Response.Headers["Pragma"] = "no-cache";
+    context.Response.Headers["Expires"] = "0";
+
+    await next();
+});
 
 app.MapRazorPages();
 

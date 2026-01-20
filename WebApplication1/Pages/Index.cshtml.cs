@@ -5,7 +5,7 @@ using WebApplication1.Data;
 using WebApplication1.Helpers;
 using WebApplication1.Models;
 
-namespace WebApplication1.Pages.People
+namespace WebApplication1.Pages
 {
     public class IndexModel : PageModel
     {
