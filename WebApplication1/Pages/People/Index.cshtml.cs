@@ -49,6 +49,14 @@ namespace WebApplication1.Pages.People
                 return Page();
             }
 
+            // Determine username from the currently authenticated user instead of an input field
+            var username = User.Identity?.Name;
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                ModelState.AddModelError(string.Empty, "Unable to determine the current user. Please sign in again.");
+                return Page();
+            }
+
             // Compare new/confirm and attach the error to the field-level name that the tag helpers use:
             // the input names are "Input.NewPassword" and "Input.ConfirmPassword"
             if (Input.NewPassword != Input.ConfirmPassword)
@@ -57,11 +65,10 @@ namespace WebApplication1.Pages.People
                 return Page();
             }
 
-            var user = await _db.Users.SingleOrDefaultAsync(u => u.Username == Input.Username);
+            var user = await _db.Users.SingleOrDefaultAsync(u => u.Username == username);
             if (user == null)
             {
-                // Attach to the Input.Username field so the field-level validator and our modal pick it up
-                ModelState.AddModelError("Input.Username", "User not found.");
+                ModelState.AddModelError(string.Empty, "User not found.");
                 return Page();
             }
 
@@ -92,9 +99,6 @@ namespace WebApplication1.Pages.People
 
     public class ChangePasswordInput
     {
-        [Required]
-        public string Username { get; set; } = string.Empty;
-
         [Required]
         [DataType(DataType.Password)]
         public string? CurrentPassword { get; set; }

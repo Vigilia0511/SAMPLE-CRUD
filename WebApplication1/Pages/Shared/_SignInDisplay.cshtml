@@ -1,0 +1,32 @@
+@using System.Security.Claims
+
+@{
+    var isAuthenticated = User?.Identity?.IsAuthenticated ?? false;
+    var userName = User?.Identity?.Name ?? string.Empty;
+    var profilePersonId = User?.FindFirst("PersonId")?.Value;
+    var avatarSrc = Url.Content("~/images/default-avatar.svg");
+}
+
+<div class="signin-display">
+    @if (isAuthenticated)
+    {
+        if (!string.IsNullOrEmpty(profilePersonId))
+        {
+            <a class="signin-profile" asp-page="/People/Edit" asp-route-id="@profilePersonId" title="Edit profile">
+                <img class="avatar" src="@avatarSrc" alt="Profile" />
+                <span class="signin-text">Signed in as <strong>@userName</strong></span>
+            </a>
+        }
+        else
+        {
+            <div class="signin-profile" title="Profile">
+                <img class="avatar" src="@avatarSrc" alt="Profile" />
+                <span class="signin-text">Signed in as <strong>@userName</strong></span>
+            </div>
+        }
+    }
+    else
+    {
+        <a class="btn btn-outline-primary me-2" asp-page="/Index">Login</a>
+    }
+</div>

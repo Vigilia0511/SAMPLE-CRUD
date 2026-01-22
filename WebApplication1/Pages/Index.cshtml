@@ -397,6 +397,143 @@
         -webkit-text-fill-color: transparent;
     }
 
+    .small-link {
+        font-size: 0.85rem;
+        color: #64748b;
+        text-decoration: none;
+    }
+
+    .test-credentials {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(255, 61, 129, 0.2);
+        border-radius: 16px;
+        padding: 1.5rem;
+        max-width: 280px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        animation: slideInRight 0.5s ease;
+        z-index: 1000;
+    }
+
+    @@keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(100px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .test-credentials.hidden {
+        display: none;
+    }
+
+    .test-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+    }
+
+    .test-title {
+        font-size: 0.875rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, var(--accent-pink), var(--accent-pink-2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .test-badge {
+        background: linear-gradient(135deg, var(--accent-pink), var(--accent-pink-2));
+        color: white;
+        font-size: 0.625rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .close-btn {
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        cursor: pointer;
+        padding: 0.25rem;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .close-btn:hover {
+            background: rgba(255, 61, 129, 0.1);
+            color: var(--accent-pink);
+        }
+
+        .close-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+    .credential-item {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+        .credential-item:last-of-type {
+            margin-bottom: 0;
+        }
+
+    .credential-role {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent-pink);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+    }
+
+    .credential-field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.4rem;
+    }
+
+        .credential-field:last-child {
+            margin-bottom: 0;
+        }
+
+    .credential-label {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        font-weight: 600;
+    }
+
+    .credential-value {
+        font-size: 0.8125rem;
+        color: var(--text-primary);
+        font-weight: 600;
+        font-family: 'Courier New', monospace;
+        background: white;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        border: 1px solid var(--border-color);
+    }
+
     @@media (max-width: 768px) {
         .login-card {
             border-radius: 20px;
@@ -427,19 +564,65 @@
         .brand-footer {
             padding: 1rem;
         }
+
+        .test-credentials {
+            top: auto;
+            bottom: 1rem;
+            right: 1rem;
+            left: 1rem;
+            max-width: none;
+        }
     }
 </style>
 
 <div class="login-container">
+    <!-- Test Credentials Panel -->
+    <div class="test-credentials" id="testCredentials">
+        <div class="test-header">
+            <div class="test-title">
+                <span class="test-badge">Test</span>
+                <span>Credentials</span>
+            </div>
+            <button type="button" class="close-btn" id="closeCredentials" aria-label="Close credentials panel">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="credential-item">
+            <div class="credential-role">Admin Account</div>
+            <div class="credential-field">
+                <span class="credential-label">Username:</span>
+                <span class="credential-value">admin</span>
+            </div>
+            <div class="credential-field">
+                <span class="credential-label">Password:</span>
+                <span class="credential-value">11111111</span>
+            </div>
+        </div>
+
+        <div class="credential-item">
+            <div class="credential-role">User Account</div>
+            <div class="credential-field">
+                <span class="credential-label">Email:</span>
+                <span class="credential-value">test@gmail.com</span>
+            </div>
+            <div class="credential-field">
+                <span class="credential-label">Password:</span>
+                <span class="credential-value">11111111</span>
+            </div>
+        </div>
+    </div>
+
     <div class="login-card">
         <div class="login-header">
             <div class="logo-circle">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
             </div>
-            <h1 class="login-title">Admin Portal</h1>
-            <p class="login-subtitle">Sign in to manage People</p>
+            <h1 class="login-title">GreenHub</h1>
         </div>
 
         <div class="login-body">
@@ -479,7 +662,13 @@
                 <button type="submit" class="submit-btn">Sign in</button>
 
                 <div class="login-footer">
-                    By signing in, you accept our terms of service
+                    By signing in you agree to GreenHub's terms and community guidelines.
+                </div>
+
+                <!-- Sign up link (smaller) -->
+                <div style="margin-top:0.75rem; text-align:center; font-size:0.9rem;">
+                    <span style="color: #64748b;">Don't have an account?</span>
+                    <a class="small-link" asp-page="/Account/Register" style="margin-left:.35rem;">Create one</a>
                 </div>
             </form>
         </div>
@@ -487,8 +676,8 @@
         <div class="brand-footer">
             <div class="brand-footer-content">
                 <span class="brand-dot"></span>
-                <span class="brand-name">SAMPLE</span>
-                <span>— Admin UI</span>
+                <span class="brand-name">GreenHub</span>
+                <span>— Community Portal</span>
             </div>
         </div>
     </div>
@@ -499,6 +688,14 @@
 
     <script>
         (function () {
+            // Close credentials panel
+            const closeBtn = document.getElementById('closeCredentials');
+            const credentialsPanel = document.getElementById('testCredentials');
+
+            closeBtn?.addEventListener('click', function () {
+                credentialsPanel?.classList.add('hidden');
+            });
+
             // Toggle password visibility
             const pwdInput = document.getElementById('passwordInput');
             const toggleBtn = document.getElementById('togglePassword');

@@ -257,12 +257,6 @@
             <div asp-validation-summary="ModelOnly" class="mb-3"></div>
 
             <div class="mb-3">
-                <label asp-for="Input.Username" class="form-label">Username</label>
-                <input asp-for="Input.Username" type="text" class="form-control" autocomplete="username" placeholder="Enter your username" />
-                <span class="text-danger" asp-validation-for="Input.Username"></span>
-            </div>
-
-            <div class="mb-3">
                 <label asp-for="Input.CurrentPassword" class="form-label">Current Password</label>
                 <input asp-for="Input.CurrentPassword" type="password" class="form-control" autocomplete="current-password" placeholder="Enter current password" />
                 <span class="text-danger" asp-validation-for="Input.CurrentPassword"></span>

@@ -12,5 +12,11 @@ namespace WebApplication1.Models
         public string PasswordHash { get; set; } = null!;
 
         public string PasswordSalt { get; set; } = null!;
+
+        // Role: "Admin" or "User" (default)
+        public string Role { get; set; } = "User";
+
+        // Optional link to People.Person (created when admin creates a Person)
+        public int? PersonId { get; set; }
     }
 }

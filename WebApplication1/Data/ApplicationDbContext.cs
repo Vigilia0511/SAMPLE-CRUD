@@ -14,5 +14,9 @@ namespace WebApplication1.Data
 
         // Users table for authentication
         public DbSet<User> Users { get; set; } = null!;
+
+        // Initiatives and participations
+        public DbSet<Initiative> Initiatives { get; set; } = null!;
+        public DbSet<Participation> Participations { get; set; } = null!;
     }
 }

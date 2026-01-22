@@ -5,28 +5,26 @@ using Microsoft.Extensions.Logging;
 using WebApplication1.Data;
 using WebApplication1.Models;
 using WebApplication1.Helpers;
-using Microsoft.AspNetCore.Authentication.Cookies; // added
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages(options =>
 {
-    // Require authentication for all pages under /People
     options.Conventions.AuthorizeFolder("/People");
 });
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        options.LoginPath = "/Index"; // redirect to index/login when not authenticated
+        options.LoginPath = "/Index";
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
     });
 
 builder.Services.AddAuthorization();
 
-// Register EF Core DbContext using connection string from appsettings.json
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
@@ -39,7 +37,6 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 var app = builder.Build();
 
-// Database initialization (development only)
 if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
@@ -48,8 +45,6 @@ if (app.Environment.IsDevelopment())
 
     try
     {
-        // If there are pending EF migrations, apply them.
-        // If there are no migrations configured, fall back to EnsureCreated()
         var pending = await db.Database.GetPendingMigrationsAsync();
         if (pending != null && pending.Any())
         {
@@ -64,16 +59,26 @@ if (app.Environment.IsDevelopment())
             logger.LogInformation("Database ensured/created.");
         }
 
-        // Read admin credentials from configuration (if provided)
         var adminUser = builder.Configuration["Admin:Username"];
         var adminPass = builder.Configuration["Admin:Password"];
 
+        // Ensure stored emails/usernames are normalized (lower-case) so login comparisons match the DB.
+        try
+        {
+            logger.LogInformation("Normalizing existing usernames and people emails to lower-case (development only)...");
+            await db.Database.ExecuteSqlRawAsync("UPDATE [Users] SET [Username] = LOWER([Username]) WHERE [Username] IS NOT NULL AND [Username] <> LOWER([Username])");
+            await db.Database.ExecuteSqlRawAsync("UPDATE [People] SET [Email] = LOWER([Email]) WHERE [Email] IS NOT NULL AND [Email] <> LOWER([Email])");
+            logger.LogInformation("Normalization complete.");
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Failed to normalize usernames/emails. Proceeding without normalization.");
+        }
+
         if (!string.IsNullOrWhiteSpace(adminUser) && !string.IsNullOrWhiteSpace(adminPass))
         {
-            // Create hash/salt from configured password
             PasswordHelper.CreatePasswordHash(adminPass, out var hash, out var salt);
 
-            // Find existing user; if missing, create; otherwise update password to configured value
             var existing = await db.Users.FirstOrDefaultAsync(u => u.Username == adminUser);
             if (existing == null)
             {
@@ -81,7 +86,8 @@ if (app.Environment.IsDevelopment())
                 {
                     Username = adminUser,
                     PasswordHash = hash,
-                    PasswordSalt = salt
+                    PasswordSalt = salt,
+                    Role = "Admin"
                 });
                 await db.SaveChangesAsync();
                 logger.LogInformation("Seeded initial admin user '{UserName}'.", adminUser);
@@ -90,6 +96,7 @@ if (app.Environment.IsDevelopment())
             {
                 existing.PasswordHash = hash;
                 existing.PasswordSalt = salt;
+                existing.Role = "Admin";
                 await db.SaveChangesAsync();
                 logger.LogInformation("Updated password for admin user '{UserName}'.", adminUser);
             }
@@ -98,16 +105,67 @@ if (app.Environment.IsDevelopment())
         {
             logger.LogInformation("No admin credentials found in configuration; leaving database-managed users unchanged.");
         }
+
+        // Controlled reset: only run if explicitly enabled in configuration.
+        var resetDefaultPasswords = builder.Configuration.GetValue<bool>("Development:ResetDefaultPasswords", false);
+        if (resetDefaultPasswords)
+        {
+            // --- Reset specified users' passwords to default '123' (development convenience) ---
+            var defaultPassword = "123";
+            PasswordHelper.CreatePasswordHash(defaultPassword, out var defHash, out var defSalt);
+
+            var usernamesToReset = new[]
+            {
+                "joshuacajimatvigilia@gmail.com",
+                "vigilia@gmail.com",
+                "d@gmail.com",
+                "j@gmail.com",
+                "g@mail.com"
+            };
+
+            var users = await db.Users.Where(u => usernamesToReset.Contains(u.Username)).ToListAsync();
+            foreach (var u in users)
+            {
+                u.PasswordHash = defHash;
+                u.PasswordSalt = defSalt;
+                if (string.IsNullOrWhiteSpace(u.Role)) u.Role = "User";
+            }
+
+            var peopleEmails = await db.People
+                .Where(p => !string.IsNullOrEmpty(p.Email))
+                .Select(p => p.Email!.Trim())
+                .ToListAsync();
+
+            var existingUsernames = await db.Users.Select(u => u.Username).ToListAsync();
+            var toCreate = peopleEmails.Except(existingUsernames, StringComparer.OrdinalIgnoreCase).ToList();
+
+            foreach (var email in toCreate)
+            {
+                var newUser = new User
+                {
+                    Username = email,
+                    PasswordHash = defHash,
+                    PasswordSalt = defSalt,
+                    Role = "User"
+                };
+                db.Users.Add(newUser);
+            }
+
+            await db.SaveChangesAsync();
+            logger.LogInformation("Reset default passwords for {Count} users and created {NewCount} missing users.", users.Count, toCreate.Count);
+        }
+        else
+        {
+            logger.LogInformation("Skipping development default password reset (Development:ResetDefaultPasswords=false).");
+        }
     }
     catch (Exception ex)
     {
-        // Surface useful diagnostic information and continue startup (you may want to fail instead)
         logger.LogError(ex, "An error occurred while creating/migrating or seeding the database.");
         throw;
     }
 }
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -119,15 +177,11 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Authentication & Authorization middleware
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Prevent caching of authenticated / protected pages to avoid browser back-button showing sensitive pages after logout.
-// This middleware sets no-store headers for responses to requests under /People or when user is authenticated.
 app.Use(async (context, next) =>
 {
-    // Ensure we set headers before the response body is sent where possible
     context.Response.Headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0";
     context.Response.Headers["Pragma"] = "no-cache";
     context.Response.Headers["Expires"] = "0";

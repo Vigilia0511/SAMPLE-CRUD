@@ -1,0 +1,28 @@
+@page
+@model WebApplication1.Pages.Account.ProfileModel
+
+<h1>Your Profile</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Person.Id" />
+    <div class="mb-3">
+        <label asp-for="Person.FirstName" class="form-label">First name</label>
+        <input asp-for="Person.FirstName" class="form-control" />
+        <span asp-validation-for="Person.FirstName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Person.LastName" class="form-label">Last name</label>
+        <input asp-for="Person.LastName" class="form-control" />
+        <span asp-validation-for="Person.LastName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Person.Email" class="form-label">Email</label>
+        <input asp-for="Person.Email" type="email" class="form-control" />
+        <span asp-validation-for="Person.Email" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

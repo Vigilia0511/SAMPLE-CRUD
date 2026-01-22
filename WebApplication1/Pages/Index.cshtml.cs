@@ -1,3 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Security.Claims;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -30,7 +36,8 @@ namespace WebApplication1.Pages
                 return Page();
             }
 
-            var user = await _db.Users.SingleOrDefaultAsync(u => u.Username == Login.Username);
+            var normalized = Login.Username.Trim().ToLowerInvariant();
+            var user = await _db.Users.SingleOrDefaultAsync(u => u.Username.ToLower() == normalized);
             if (user == null)
             {
                 ModelState.AddModelError(string.Empty, "Invalid username or password.");
@@ -44,9 +51,47 @@ namespace WebApplication1.Pages
                 return Page();
             }
 
-            // Authentication succeeded. For now we simply redirect to the Create page.
-            // TODO: replace with real auth (cookie authentication or Identity) for persistent login.
-            return RedirectToPage("/People/Create");
+            // Authentication succeeded - create authentication cookie
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.Name, user.Username),
+                new Claim("UserId", user.Id.ToString()),
+                new Claim(ClaimTypes.Role, user.Role ?? "User")
+            };
+
+            // include PersonId claim when available so profile mapping is easier on the client pages
+            if (user.PersonId.HasValue)
+            {
+                claims.Add(new Claim("PersonId", user.PersonId.Value.ToString()));
+            }
+
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+
+            var authProps = new AuthenticationProperties
+            {
+                IsPersistent = false,
+                AllowRefresh = true,
+                ExpiresUtc = DateTimeOffset.UtcNow.AddHours(8)
+            };
+
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authProps);
+
+            // Determine post-login redirect:
+            // - if ReturnUrl present and local -> use it
+            // - otherwise send Admin users to Admin Dashboard, other users to People index
+            var returnUrl = Request.Query["ReturnUrl"].ToString();
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return LocalRedirect(returnUrl);
+            }
+
+            if (string.Equals(user.Role, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                return LocalRedirect(Url.Page("/Admin/Dashboard"));
+            }
+
+            return LocalRedirect(Url.Page("/People/Index"));
         }
     }
 

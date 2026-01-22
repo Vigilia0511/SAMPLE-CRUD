@@ -423,11 +423,11 @@
         <h1>
             @if (Model.IsListView)
             {
-                <span>👥 All People</span>
+                <span>All People</span>
             }
             else
             {
-                <span>👤 @Model.Person.FirstName @Model.Person.LastName</span>
+                <span>@Model.Person.FirstName @Model.Person.LastName</span>
             }
         </h1>
         <p>@(Model.IsListView ? "Overview of all people in the system" : "Detailed view and statistics")</p>
@@ -437,17 +437,32 @@
         <!-- Statistics Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon">👥</div>
+                <div class="stat-icon" aria-hidden="true">
+                    <!-- People SVG -->
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--accent-pink);">
+                        <path fill="currentColor" d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5S14.343 11 16 11zM8 11c1.657 0 3-1.567 3-3.5S9.657 4 8 4 5 5.567 5 7.5 6.343 11 8 11zM4 17c0-2.21 3.582-4 8-4s8 1.79 8 4v1H4v-1z"/>
+                    </svg>
+                </div>
                 <div class="stat-value">@Model.TotalPeople</div>
                 <div class="stat-label">Total People</div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon">📧</div>
+                <div class="stat-icon" aria-hidden="true">
+                    <!-- Envelope SVG -->
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--accent-pink);">
+                        <path fill="currentColor" d="M2 6.5C2 5.12 3.12 4 4.5 4h15C20.88 4 22 5.12 22 6.5v11c0 1.38-1.12 2.5-2.5 2.5h-15C3.12 20 2 18.88 2 17.5v-11zM4.5 6C4.224 6 4 6.224 4 6.5V7.7l7.03 4.69c.35.23.78.23 1.13 0L20 7.7V6.5C20 6.224 19.776 6 19.5 6h-15z"/>
+                    </svg>
+                </div>
                 <div class="stat-value">@Model.WithEmailCount</div>
                 <div class="stat-label">Have Email</div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon">✨</div>
+                <div class="stat-icon" aria-hidden="true">
+                    <!-- Calendar plus SVG -->
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--accent-pink);">
+                        <path fill="currentColor" d="M7 2h2v2h6V2h2v4H7V2zM4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8zm8 2v4h-2v-4H8V8h2V6h2v2h2v2h-2z"/>
+                    </svg>
+                </div>
                 <div class="stat-value">@(Model.SupportsCreatedAt? Model.AddedToday.ToString() : "—")</div>
                 <div class="stat-label">Added Today</div>
             </div>
@@ -574,7 +589,7 @@
 
 
             <div class="actions">
-                <a href="@Url.Page("/People/Details")" class="btn-back">
+                <a href="javascript:void(0)" class="btn-back" onclick="if (history.length > 1) { history.back(); } else { window.location.href='@Url.Page("/People/Details")'; }">
                     <i class="bi bi-arrow-left"></i>&nbsp; Back to List
                 </a>
                 <a href="@Url.Page("./Edit", new { id = Model.Person.Id })" class="btn-edit-action">

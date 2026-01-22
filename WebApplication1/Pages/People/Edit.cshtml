@@ -515,6 +515,7 @@
             else
             {
                 <form method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
                     <input type="hidden" asp-for="Person.Id" />
 
                     <div class="mb-4">
@@ -545,7 +546,7 @@
                         <button type="submit" class="btn-save">
                             <i class="bi bi-check-circle"></i> Save Changes
                         </button>
-                        <a href="/People/Index" class="btn-cancel">
+                        <a href="javascript:void(0)" class="btn-cancel" onclick="(function(){ try { if (history.length > 1) { history.back(); return; } } catch(e) {} window.location.href = '/People/Index'; })();">
                             <i class="bi bi-x-circle"></i> Cancel
                         </a>
                     </div>

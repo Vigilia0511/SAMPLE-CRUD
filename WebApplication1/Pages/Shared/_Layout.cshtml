@@ -144,6 +144,7 @@
     </style>
 </head>
 @{
+    var profilePersonId = User?.FindFirst("PersonId")?.Value;
                 var hideLayout = ViewData["HideLayout"] as bool? ?? false;
 }
 <body class="@(hideLayout ? "auth-page" : "")">
@@ -152,29 +153,108 @@
         <header>
             <nav class="navbar navbar-expand-md navbar-dark">
                 <div class="container">
-                    <a class="navbar-brand" asp-area="" asp-page="/Index">SAMPLE</a>
+                    <a class="navbar-brand" asp-area="" asp-page="">GreenHub</a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
                             aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="mainNavbar">
                         <ul class="navbar-nav me-auto mb-2 mb-md-0">
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="peopleDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    People
-                                </a>
-                                <ul class="dropdown-menu" aria-labelledby="peopleDropdown">
-                                    <li><a class="dropdown-item" asp-page="/People/Details">List / Details</a></li>
-                                    <li><a class="dropdown-item" asp-page="/People/Create">Create</a></li>
-                                    <li><a class="dropdown-item" asp-page="/People/Edit">Edit (list)</a></li>
-                                    <li><a class="dropdown-item" asp-page="/People/Delete">Delete (list)</a></li>
-                                </ul>
+                            @* Members / Profile navigation
+                               - Admins keep the dropdown with management links
+                               - Authenticated non-admin users see a simple "Profile" nav link (design-only)
+                               - Anonymous users see the public Members list link *@
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="peopleDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Members
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="peopleDropdown">
+                                        <li><a class="dropdown-item" asp-page="/People/Details">List / Details</a></li>
+                                        <li><a class="dropdown-item" asp-page="/People/Create">Create</a></li>
+                                        <li><a class="dropdown-item" asp-page="/People/Edit">Edit (list)</a></li>
+                                        <li><a class="dropdown-item" asp-page="/People/Delete">Delete (list)</a></li>
+                                    </ul>
+                                </li>
+                            }
+                            else if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <li class="nav-item">
+                                    @if (!string.IsNullOrEmpty(profilePersonId))
+                                    {
+                                        <a class="nav-link" asp-page="/People/Edit" asp-route-id="@profilePersonId">Profile</a>
+                                    }
+                                    else
+                                    {
+                                        <a class="nav-link" asp-page="/Account/Profile">Profile</a>
+                                    }
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-page="/People/Details">Members</a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-page="/Initiatives/Index">Initiatives / Events</a>
                             </li>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+                                    <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                        <li><a class="dropdown-item" asp-page="/Admin/Dashboard">Dashboard</a></li>
+                                        <li><a class="dropdown-item" asp-page="/Admin/Reports">Reports</a></li>
+                                        <li><a class="dropdown-item" asp-page="/Initiatives/Index">Manage Initiatives</a></li>
+                                        <li><a class="dropdown-item" asp-page="/Initiatives/Create">Create Initiative</a></li>
+                                    </ul>
+                                </li>
+                            }
+
                         </ul>
-                        <div class="d-flex align-items-center">
-                            <a class="btn btn-outline-secondary me-2" asp-page="/People/Index">Manage</a>
-                            <a class="btn btn-outline-danger logout-confirm" id="logoutLink" asp-page="/Logout" data-logout-url="@Url.Page("/Logout")">Logout</a>
+                    </div>
+                    <!-- Keep sign-in / settings area outside collapsing navbar so it's always visible -->
+                    <div class="d-flex align-items-center">
+                        @{
+                            var isAuthenticated = User?.Identity?.IsAuthenticated ?? false;
+                            var userName = User?.Identity?.Name ?? string.Empty;
+                            var avatarSrc = Url.Content("~/images/default-avatar.svg");
+                        }
+
+                        <div class="signin-display">
+                            @if (isAuthenticated)
+                            {
+                                if (!string.IsNullOrEmpty(profilePersonId))
+                                {
+                                    <a class="signin-profile" asp-page="/People/Edit" asp-route-id="@profilePersonId" title="Edit profile">
+                                        <img class="avatar" src="@avatarSrc" alt="Profile" />
+                                        <span class="signin-text">Signed in as <strong>@userName</strong></span>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <div class="signin-profile" title="Profile">
+                                        <img class="avatar" src="@avatarSrc" alt="Profile" />
+                                        <span class="signin-text">Signed in as <strong>@userName</strong></span>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <a class="btn btn-outline-primary me-2" asp-page="/Index">Login</a>
+                            }
                         </div>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <!-- keep Settings and Logout buttons next to the profile display -->
+                            <a class="btn btn-outline-secondary me-2 ms-2" asp-page="/People/Index">Settings</a>
+                            <a class="btn btn-outline-danger logout-confirm" id="logoutLink" asp-page="/Logout" data-logout-url="@Url.Page("/Logout")">Logout</a>
+                        }
                     </div>
                 </div>
             </nav>
@@ -194,16 +274,16 @@
                 <div class="footer-inner">
                     <div class="brand">
                         <span class="dot" aria-hidden="true"></span>
-                        <span>SAMPLE</span>
-                        <span class="small-note ms-2">— Admin UI</span>
+                        <span>GreenHub</span>
+                        <span class="small-note ms-2">— Community Portal</span>
                     </div>
                     <div class="links">
                         <a class="footer-link" asp-area="" asp-page="/Privacy">Privacy</a>
-                        <span class="small-note">© @DateTime.UtcNow.Year WebApplication1</span>
+                        <span class="small-note">© @DateTime.UtcNow.Year GreenHub</span>
                     </div>
-                </div>
-            </div>
-        </footer>
+                 </div>
+             </div>
+         </footer>
     }
 
     <!-- Logout confirmation modal -->

@@ -3,6 +3,419 @@
 @{
     ViewData["Title"] = "Privacy Policy";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<style>
+    :root {
+        --bg-black: #0a0a0a;
+        --panel-white: #ffffff;
+        --accent-pink: #ff3d81;
+        --accent-pink-2: #ff6aa6;
+        --muted: #9ca3af;
+        --text-dark: #0b1220;
+    }
+
+    .privacy-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+    }
+
+    .page-header {
+        background: linear-gradient(180deg, rgba(10,10,10,0.95), rgba(15,15,15,0.98));
+        color: white;
+        padding: 2rem;
+        border-radius: 14px 14px 0 0;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 61, 129, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 61, 129, 0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        .page-header h1 {
+            margin: 0 0 0.75rem 0;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-pink-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header .subtitle {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+    .last-updated {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 61, 129, 0.15);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+        position: relative;
+        z-index: 1;
+    }
+
+        .last-updated::before {
+            content: '📅';
+        }
+
+    .content-card {
+        background: var(--panel-white);
+        border-radius: 0 0 14px 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        padding: 2.5rem;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-top: none;
+    }
+
+    .intro-section {
+        background: linear-gradient(135deg, rgba(255, 61, 129, 0.05), rgba(255, 106, 166, 0.05));
+        border-left: 4px solid var(--accent-pink);
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 2.5rem;
+        animation: fadeInUp 0.5s ease;
+        animation-fill-mode: both;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .intro-section p {
+        margin: 0;
+        color: var(--text-dark);
+        line-height: 1.7;
+        font-size: 1rem;
+    }
+
+    .privacy-section {
+        margin-bottom: 2.5rem;
+        animation: fadeInUp 0.5s ease;
+        animation-fill-mode: both;
+    }
+
+        .privacy-section:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .privacy-section:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .privacy-section:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .privacy-section:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .privacy-section:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, var(--accent-pink), var(--accent-pink-2));
+            border-radius: 2px;
+        }
+
+    .privacy-section p {
+        color: #4b5563;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+    }
+
+    .privacy-section ul {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 1rem;
+    }
+
+    .privacy-section li {
+        color: #4b5563;
+        line-height: 1.7;
+        padding-left: 1.75rem;
+        margin-bottom: 0.75rem;
+        position: relative;
+    }
+
+        .privacy-section li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+        }
+
+    .highlight-box {
+        background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+        border: 2px solid rgba(255, 61, 129, 0.15);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+    }
+
+        .highlight-box h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .highlight-box h4::before {
+                content: '⚠️';
+            }
+
+    .contact-card {
+        background: linear-gradient(180deg, rgba(10,10,10,0.95), rgba(15,15,15,0.98));
+        color: white;
+        padding: 2rem;
+        border-radius: 14px;
+        margin-top: 3rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 61, 129, 0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-pink-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+    .contact-link {
+        color: var(--accent-pink);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .contact-link:hover {
+            color: var(--accent-pink-2);
+            text-decoration: underline;
+        }
+
+    @@media (max-width: 768px) {
+        .privacy-container {
+            margin: 1rem;
+        }
+
+        .page-header {
+            padding: 1.5rem;
+        }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+        .content-card {
+            padding: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+        }
+
+        .intro-section,
+        .highlight-box,
+        .contact-card {
+            padding: 1.25rem;
+        }
+    }
+</style>
+
+<div class="privacy-container">
+    <div class="page-header">
+        <h1>🔒 @ViewData["Title"]</h1>
+        <p class="subtitle">Your privacy is important to us</p>
+        <div class="last-updated">Last Updated: January 2026</div>
+    </div>
+
+    <div class="content-card">
+        <div class="intro-section">
+            <p>
+                This Privacy Policy explains how we collect, use, and protect your personal information when you use our platform.
+                By accessing or using our services, you agree to the terms outlined in this policy.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2 class="section-title">Information We Collect</h2>
+            <p>We collect information to provide better services to all our users. The types of information we collect include:</p>
+            <ul>
+                <li>Personal identification information (name, email address, username)</li>
+                <li>Account credentials and authentication data</li>
+                <li>Initiative participation and contribution data</li>
+                <li>Usage data and analytics to improve our services</li>
+                <li>Device and browser information for security purposes</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2 class="section-title">How We Use Your Information</h2>
+            <p>We use the collected information for the following purposes:</p>
+            <ul>
+                <li>To provide, maintain, and improve our services</li>
+                <li>To manage your account and provide customer support</li>
+                <li>To communicate updates, initiatives, and important notices</li>
+                <li>To personalize your experience and show relevant content</li>
+                <li>To ensure platform security and prevent fraud</li>
+                <li>To analyze usage patterns and improve functionality</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2 class="section-title">Data Protection & Security</h2>
+            <p>
+                We implement industry-standard security measures to protect your personal information from unauthorized access,
+                disclosure, alteration, or destruction. This includes:
+            </p>
+            <ul>
+                <li>Encryption of sensitive data in transit and at rest</li>
+                <li>Regular security audits and vulnerability assessments</li>
+                <li>Secure authentication mechanisms and password protection</li>
+                <li>Access controls and monitoring of our systems</li>
+                <li>Employee training on data protection practices</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>Important Security Notice</h4>
+                <p>
+                    While we strive to protect your personal information, no method of transmission over the Internet is 100% secure.
+                    Please use strong passwords and keep your login credentials confidential.
+                </p>
+            </div>
+        </div>
+
+        <div class="privacy-section">
+            <h2 class="section-title">Data Sharing & Disclosure</h2>
+            <p>We do not sell, trade, or rent your personal information to third parties. We may share your information only in the following circumstances:</p>
+            <ul>
+                <li>With your explicit consent</li>
+                <li>To comply with legal obligations or court orders</li>
+                <li>To protect our rights, property, or safety</li>
+                <li>In connection with a business transfer or merger</li>
+                <li>With trusted service providers who assist in operating our platform (under strict confidentiality agreements)</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2 class="section-title">Your Rights & Choices</h2>
+            <p>You have the following rights regarding your personal information:</p>
+            <ul>
+                <li>Access and review your personal data</li>
+                <li>Request corrections to inaccurate information</li>
+                <li>Request deletion of your account and associated data</li>
+                <li>Opt-out of marketing communications</li>
+                <li>Export your data in a portable format</li>
+                <li>Withdraw consent for data processing</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2 class="section-title">Cookies & Tracking</h2>
+            <p>
+                We use cookies and similar tracking technologies to enhance your experience, analyze usage, and deliver personalized content.
+                You can control cookie preferences through your browser settings, though disabling cookies may affect certain features.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2 class="section-title">Children's Privacy</h2>
+            <p>
+                Our services are not intended for children under 13 years of age. We do not knowingly collect personal information
+                from children. If you believe we have inadvertently collected such information, please contact us immediately.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2 class="section-title">Changes to This Policy</h2>
+            <p>
+                We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements.
+                We will notify you of any significant changes by posting the new policy on this page and updating the "Last Updated" date.
+                Your continued use of our services after such modifications constitutes acceptance of the updated policy.
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <h3>📧 Contact Us</h3>
+            <p>If you have questions or concerns about this Privacy Policy or our data practices, please contact us:</p>
+            <p>Email: <a href="mailto:privacy@sample.com" class="contact-link">privacy@sample.com</a></p>
+            <p>Address: Privacy Team, SAMPLE Admin, Bulacan, Philippines</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

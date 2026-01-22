@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
@@ -6,6 +7,7 @@ using WebApplication1.Models;
 
 namespace WebApplication1.Pages.People
 {
+    [Authorize(Roles = "Admin")]
     public class DeleteModel : PageModel
     {
         private readonly ApplicationDbContext _db;
@@ -48,8 +50,8 @@ namespace WebApplication1.Pages.People
             _db.People.Remove(person);
             await _db.SaveChangesAsync();
 
-            // After delete, show list view (redirect to same page)
-            return RedirectToPage();
+            // After delete, go back to the list view URL without an id segment (/People/Delete)
+            return RedirectToPage("./Delete", new { id = (int?)null });
         }
     }
 }

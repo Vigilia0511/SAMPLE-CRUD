@@ -22,3 +22,93 @@ html {
 body {
   margin-bottom: 0;
 }
+
+/* Sign-in/avatar styles */
+.signin-display {
+  display: flex;
+  align-items: center;
+}
+
+.signin-profile,
+.signin-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.signin-profile .avatar,
+.signin-login .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.08);
+  background: #fff;
+}
+
+.signin-text {
+  font-size: 0.95rem;
+  color: inherit;
+}
+
+/* smaller avatar on very small screens */
+@media (max-width: 420px) {
+  .signin-profile .avatar,
+  .signin-login .avatar {
+    width: 26px;
+    height: 26px;
+  }
+  .signin-text {
+    font-size: 0.85rem;
+  }
+}
+
+/* Ensure logout confirmation modal text is always dark for readability */
+#logoutConfirmModal .modal-content,
+#logoutConfirmModal .modal-header .modal-title,
+#logoutConfirmModal .modal-body,
+#logoutConfirmModal .modal-footer {
+  color: #0b1220 !important; /* dark text */
+}
+
+/* Keep modal buttons readable if theme forces white text */
+#logoutConfirmModal .modal-content .btn {
+  color: inherit !important;
+}
+
+/* Navbar-specific visibility fixes: make outline buttons readable on dark navbar */
+.navbar .btn-outline-secondary {
+  background: rgba(255,255,255,0.06) !important;
+  border-color: rgba(255,255,255,0.18) !important;
+  color: #ffffff !important;
+  padding: 0.45rem 0.75rem !important;
+}
+
+.navbar .btn-outline-secondary:hover,
+.navbar .btn-outline-secondary:focus {
+  background: rgba(255,255,255,0.12) !important;
+  color: #ffffff !important;
+}
+
+.navbar .btn-outline-primary,
+.navbar .btn-primary {
+  color: #ffffff !important;
+}
+
+/* Ensure signin display is readable on navbar */
+.navbar .signin-text {
+  color: #ffffff !important;
+}
+
+.navbar .signin-profile .avatar {
+  border-color: rgba(255,255,255,0.22) !important;
+}
+
+/* If navbar collapse hides items on small screens ensure header-actions still show as block */
+@media (max-width: 767.98px) {
+  .navbar .header-actions {
+    display: block !important;
+  }
+}
